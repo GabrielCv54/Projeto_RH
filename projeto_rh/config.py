@@ -4,11 +4,12 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 db = SQLAlchemy()
 
-app.config['HOST'] = '0.0.0.0'
-app.config['PORT'] = 5000
-app.config["DEBUG"] = True
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite://rh.db'
+def create_app():
+    app.config['HOST'] = '0.0.0.0'
+    app.config['PORT'] = 5000
+    app.config["DEBUG"] = True
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite://rh.db'
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-db.init_app()
 
-
+    db.init_app()
